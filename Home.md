@@ -1,6 +1,6 @@
 # Computer Management System
 
-This application allows users to manage and monitor computers in a laboratory environment. It provides features to track status, assign users, and visualize system data.
+This application allows users to manage and monitor computers in an IT environment. It provides features to track status, assign users, and visualize system data.
 
 ## Team Members
 - Juan Manuel Zapata
