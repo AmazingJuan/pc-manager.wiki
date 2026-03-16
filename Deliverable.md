@@ -85,6 +85,6 @@ The project does not include:
 - Helps IT teams make quicker and better-informed decisions
 
 # Class Diagram
-![PCMANAGER drawio](https://github.com/user-attachments/assets/b40cc278-f3d3-481c-906d-15d22309330f)
+![computermanger drawio](https://github.com/user-attachments/assets/fea7b7a8-5f33-402d-b68c-c91cedc9c042)
 
 # Architecture Diagram
