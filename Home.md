@@ -1,4 +1,4 @@
-# Computer Management System
+# Computer Management System (frontend)
 
 This application allows users to manage and monitor computers in an IT environment. It provides features to track status, assign users, and visualize system data.
 
