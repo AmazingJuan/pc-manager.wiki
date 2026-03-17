@@ -1,15 +1,16 @@
 # Table of Contents
 
-- [Team Info](#team-info)
-  - [Team Name](#team-name)
-  - [Logo](#logo)
+- [Logo](#logo)
+
 - [Final Verbal Model](#final-verbal-model)
   - [Project Description](#project-description)
   - [Scope](#scope)
   - [Actors](#actors)
   - [Main Functionalities](#main-functionalities)
   - [Benefits](#benefits)
+
 - [Class Diagram](#class-diagram)
+
 - [Architecture Diagram](#architecture-diagram)
 
 ---
