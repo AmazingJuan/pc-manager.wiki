@@ -88,3 +88,4 @@ The project does not include:
 ![computermanger drawio](https://github.com/user-attachments/assets/fea7b7a8-5f33-402d-b68c-c91cedc9c042)
 
 # Architecture Diagram
+![Marco horizontal de GCP](https://github.com/user-attachments/assets/5d27a7e6-b851-459c-ab21-deaae0036633)
