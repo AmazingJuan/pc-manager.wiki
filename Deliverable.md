@@ -14,11 +14,10 @@
 
 ---
 
-# Team Info
+# Logo
 
-## Team Name
+<img width="1070" height="725" alt="logo" src="https://github.com/user-attachments/assets/b65cf8c4-14c5-4603-91f8-687e66a89934" />
 
-## Logo
 
 # Final Verbal Model
 
