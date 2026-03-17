@@ -9,5 +9,6 @@ This application allows users to manage and monitor computers in an IT environme
 
 ## Documentation
 - [Deliverable](./Deliverable)
+- [Pantallazos](./Pantallazos)
 - [Programming Rules](./Programming-Rules-Guide)
-- [Coding Style Guide](./Programming-Style-Guide)
+- [Programming Style Guide](./Programming-Style-Guide)
