@@ -10,4 +10,4 @@ This application allows users to manage and monitor computers in an IT environme
 ## Documentation
 - [Deliverable](./Deliverable)
 - [Coding Style Guide](./Coding-Style-Guide)
-- [Programming Rules](./Programming-Rules)
+- [Programming Rules](./Programming-Rules-Guide)
