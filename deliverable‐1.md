@@ -18,7 +18,7 @@ This page covers **items 1–4** of the first assignment: team branding, verbal 
 
 ## Logo
 
-Team visual identity for **Computer Manager** (distinct from the product name if you use a separate team brand for the course).
+Team visual identity for **Computer Manager**. The product may use a separate public name; the logo represents the project team for this course.
 
 <img width="1070" height="725" alt="Computer Manager team logo" src="https://github.com/user-attachments/assets/b65cf8c4-14c5-4603-91f8-687e66a89934" />
 
@@ -32,66 +32,64 @@ Team visual identity for **Computer Manager** (distinct from the product name if
 
 The **Vue 3** single-page application lets administrators maintain inventory, relate components to machines, assign computers to users, and review **status changes over time**. **Dashboards**, filtered **inventory and reports**, and **Chart.js** visualizations make trends and stock levels easier to understand.
 
-Persistent data is stored in **MySQL** and exposed through a **NestJS** REST API (`/api`), replacing ad hoc client-only storage so the same records are shared consistently across sessions and clients.
+Persistent data is stored in **MySQL** and exposed through a **NestJS** REST API under the **`/api`** prefix so records stay consistent across sessions and browsers.
 
 ### Scope
 
-**In scope for the current version**
+**Included in this version**
 
-- **Front-end:** Vue 3 SPA (TypeScript, Vite, Vue Router, Pinia, Tailwind CSS), Axios client, role-aware navigation.
-- **Back-end:** NestJS REST API, validation with DTOs, **TypeORM** entities, **JWT-based authentication**.
+- **Front-end:** Vue 3 SPA (TypeScript, Vite, Vue Router, Pinia, Tailwind CSS), Axios client, JWT-aware session handling, route guards for authentication and administrator-only sections.
+- **Back-end:** NestJS REST API, DTO validation, **TypeORM** entities, **JWT** authentication.
 - **Domain:** computer lifecycle; user administration; hardware components linked to computers; assignment of computers to users; status values and **history of status changes**; filtering and tabular views; dashboards and charts for reporting.
 
-**Explicitly out of scope (for now)**
+**Not included in this version**
 
-- Native mobile apps or desktop clients other than the browser SPA.
-- Multi-tenant SaaS billing, LDAP/SSO, or enterprise IAM beyond the course JWT flow.
-- Real-time push / WebSocket synchronization between browsers (periodic or on-demand refresh is enough for this project).
-- Automated procurement, warranty vendor APIs, or physical asset tagging (barcode/RFID).
+- Native mobile or desktop clients outside the browser SPA.
+- Multi-tenant billing, LDAP or enterprise SSO beyond the JWT login implemented for the course.
+- Real-time push or WebSocket synchronization between browsers; the application uses request/response HTTP and standard page loads or refetches.
+- Integration with external procurement systems, vendor warranty APIs, or barcode or RFID hardware.
 
-If your course brief still refers only to **LocalStorage**, note for the instructor: the repository was advanced to a **full-stack** design (Vue + Nest + MySQL) as required in **Deliverable 2**; behaviour and UI goals remain the same, with persistence moved to the server.
+The first course milestone described browser-only persistence; this repository implements the **full-stack** stack required for the second milestone (Vue, NestJS, MySQL). User-visible goals are unchanged; persistence is handled by the server instead of the browser alone.
 
 ### Actors
 
 | Actor | Responsibilities |
 |-------|------------------|
-| **Administrator** | Full CRUD on computers, users, and components where the UI allows it; assign computers to users; change computer status; access dashboards, reports, inventory, filters, and status history; use protected routes intended for admins (see application router). |
-| **Standard user** | Sign in when credentials exist; access views permitted by role (e.g. read-only inventory or reports—align with your router `meta` and guards). |
-
-Adjust the second row to match exactly what your deployed routes allow for non-admin users.
+| **Administrator** | Full access to user management, computer management, and component management (`/dashboard/users`, `/dashboard/computers`, `/dashboard/components`). Can assign computers to users, change computer status, and use all dashboards, reports, inventory views, filters, and status history. |
+| **Authenticated user (non-admin)** | After login, access to the main dashboard, component report, computer report, and computer status history (`/dashboard`, `/dashboard/components/report`, `/dashboard/computers/report`, `/dashboard/computers/status-history`). Attempts to open administrator routes are redirected to the dashboard. |
 
 ### Main functionalities
 
 - Register and edit **computers** (location, status, warranty dates, notes, linked components).
-- Register and manage **users** (roles used for authorization).
+- Register and manage **users** (roles drive authorization).
 - Register and manage **components** and associate them with computers.
-- Assign **computers** to **users** where the domain supports it.
-- Track **computer status** (`active`, `inactive`, `maintenance`) and **append-only style history** of changes.
-- **Filter** lists (e.g. by status, user, computer, text search) and show results in **tables**.
-- **Dashboards and reports** with **Chart.js** and reusable chart/table building blocks.
-- **Authentication** against the Nest API (JWT), with environment-driven API base URL on the client.
+- Assign **computers** to **users** through the domain model.
+- Track **computer status** (`active`, `inactive`, `maintenance`) and record **status change history** for auditing and reporting.
+- **Filter** lists by status, user, computer, or search criteria and display results in **tables**.
+- **Dashboards and reports** using **Chart.js** and shared chart and layout components.
+- **Authentication** with the Nest API (JWT); the front-end reads the API base URL from environment configuration.
 
 ### Benefits
 
-- **Traceability:** one place for machines, parts, owners, and status timeline.
-- **Operational clarity:** filters and charts highlight stock and risk (e.g. maintenance load).
-- **Maintainability:** separation into API, services, views, and shared UI components supports teamwork and reviews.
-- **Decision support:** aggregates and visuals reduce time to answer common IT inventory questions.
+- **Traceability:** a single place for machines, parts, assignments, and status over time.
+- **Operational clarity:** filters and charts support stock and workload decisions.
+- **Maintainability:** clear split between API, services, views, and reusable UI supports parallel work and code review.
+- **Decision support:** aggregates and visuals shorten the time to answer typical inventory questions.
 
 ---
 
 ## Class diagram
 
-**Focus:** domain entities (business concepts), not Nest modules or Vue components.
+The diagram focuses on **domain entities**, not Nest modules or Vue components.
 
-At a high level, the domain includes **users**, **computers** (with status and dates), **components** (attached to a computer where applicable), and **computer status history** entries that record transitions for audit and reporting. Multiplicity and attributes should match your Draw.io / PlantUML source of truth.
+The domain centers on **users**, **computers** (status, dates, notes), **components** (linked to a computer when installed), and **computer status history** entries that register changes for audit and analytics. Cardinalities and attributes follow the authoritative model in the diagram source.
 
 ![Computer Manager domain class diagram](https://github.com/user-attachments/assets/fea7b7a8-5f33-402d-b68c-c91cedc9c042)
+
 ---
 
 ## Architecture diagram
 
-**Focus:** **front-end SPA** layers and how the browser talks to the API (Deliverable 1 emphasis). The diagram below should reflect **your** Vue app: routing, views, stores/services, API client, and shared UI—not cloud vendor marketing slides unless that is intentionally your visualization template.
+The figure describes the **front-end SPA**: navigation, views, client-side services and state, shared UI, and how the browser calls the REST API. It reflects the Vue 3 application structure and its interaction with **`/api`** on the NestJS server.
 
 ![Front-end SPA architecture (Vue 3)](https://github.com/user-attachments/assets/5d27a7e6-b851-459c-ab21-deaae0036633)
----
