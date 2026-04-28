@@ -4,8 +4,7 @@ Consolidated document for items 1 and 2 of the second deliverable (diagrams).
 
 ---
 
-## 1. Class diagram (domain)
-
+## 1. Class diagram
 ```mermaid
 classDiagram
   direction LR
@@ -29,7 +28,6 @@ classDiagram
     - warrantyExpirationDate : Date
     - notes : String
     - createdAt : Date
-    - userId : Integer
     - user : User | null
     - components : Component[]
     - computerStatusHistories : ComputerStatusHistory[]
@@ -46,7 +44,6 @@ classDiagram
     - purchaseDate : Date
     - price : Integer
     - createdAt : Date
-    - computerId : Integer
     - computer : Computer | null
     +CRUD()
   }
@@ -55,26 +52,13 @@ classDiagram
     - previousStatus : String
     - newStatus : String
     - changedAt : Date
-    - computerId : Integer
     - computer : Computer
     +CRUD()
   }
-  User "1" --> "0..*" Computer
-  Computer "1" --> "0..*" Component
-  Computer "1" --> "0..*" ComputerStatusHistory
+  User "1" -- "0..*" Computer
+  Computer "1" -- "0..*" Component
+  Computer "1" -- "0..*" ComputerStatusHistory
 ```
-### 1.1 Changes since Deliverable 1
-
-[Briefly document entity refactors if any.]
-
-### 1.2 Diagram
-
-Insert image or source link.
-
-```
-[Placeholder for image]
-```
-
 ---
 
 ## 2. Architecture diagrams
