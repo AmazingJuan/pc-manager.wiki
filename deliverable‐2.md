@@ -65,15 +65,7 @@ classDiagram
 
 ### 2.1 Simplified view: SPA + REST API + clients
 
-Shows how users consume the front-end, how the front-end calls the back-end, and how the back-end reaches persistent data **without** detailing every internal layer (that belongs in the next diagrams).
-
-```
-[Placeholder for diagram]
-```
-
-**Description:** [text accompanying the figure.]
-
----
+<img width="931" height="421" alt="diagramas_arquitectura-1  Vista general drawio (1)" src="https://github.com/user-attachments/assets/ba79dbaa-fadd-4e85-bc3a-a09d336a056b" />
 
 ### 2.2 Front-end
 
