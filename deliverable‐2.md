@@ -75,17 +75,12 @@ Shows how users consume the front-end, how the front-end calls the back-end, and
 
 ---
 
-### 2.2 Front-end architecture (SPA)
+### 2.2 Front-end
 
-**Focus:** client (browser), static hosting or CDN if applicable, internal SPA layers (router, views, services, state, components, utilities).
+<img width="1371" height="741" alt="Diagrama SPA drawio" src="https://github.com/user-attachments/assets/1a556e06-018e-4e91-b77c-a8b28990eca3" />
+ architecture (SPA)
 
-| Layer | Responsibility |
-|-------|----------------|
-| | |
 
-```
-[Placeholder for diagram]
-```
 
 ---
 
