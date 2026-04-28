@@ -84,15 +84,5 @@ Shows how users consume the front-end, how the front-end calls the back-end, and
 ---
 
 ### 2.3 Back-end architecture (REST API — NestJS)
+<img width="1791" height="822" alt="backend drawio" src="https://github.com/user-attachments/assets/76578350-40cf-4875-83b8-b3dcaa51428d" />
 
-**Focus:** typical layers: controllers, services, DTOs/validation, persistence (TypeORM), modules, security (JWT).
-
-| Layer | Responsibility |
-|-------|----------------|
-| | |
-
-```
-[Placeholder for diagram]
-```
-
----
