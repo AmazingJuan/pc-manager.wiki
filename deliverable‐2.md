@@ -6,8 +6,63 @@ Consolidated document for items 1 and 2 of the second deliverable (diagrams).
 
 ## 1. Class diagram (domain)
 
-**Focus:** business models (same entities as agreed domain; update if the model evolved with Nest/TypeORM).
-
+```mermaid
+classDiagram
+  direction LR
+  class User {
+    - id : Integer
+    - name : String
+    - username : String
+    - email : String
+    - password : String
+    - role : String
+    - createdAt : Date
+    - computers : Computer[]
+    +CRUD()
+  }
+  class Computer {
+    - id : Integer
+    - name : String
+    - location : String
+    - status : String
+    - purchaseDate : Date
+    - warrantyExpirationDate : Date
+    - notes : String
+    - createdAt : Date
+    - userId : Integer
+    - user : User | null
+    - components : Component[]
+    - computerStatusHistories : ComputerStatusHistory[]
+    +CRUD()
+  }
+  class Component {
+    - id : Integer
+    - name : String
+    - status : String
+    - type : String
+    - manufacturer : String
+    - model : String
+    - serialNumber : String
+    - purchaseDate : Date
+    - price : Integer
+    - createdAt : Date
+    - computerId : Integer
+    - computer : Computer | null
+    +CRUD()
+  }
+  class ComputerStatusHistory {
+    - id : Integer
+    - previousStatus : String
+    - newStatus : String
+    - changedAt : Date
+    - computerId : Integer
+    - computer : Computer
+    +CRUD()
+  }
+  User "1" --> "0..*" Computer
+  Computer "1" --> "0..*" Component
+  Computer "1" --> "0..*" ComputerStatusHistory
+```
 ### 1.1 Changes since Deliverable 1
 
 [Briefly document entity refactors if any.]
