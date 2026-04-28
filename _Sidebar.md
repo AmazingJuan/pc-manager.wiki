@@ -1,7 +1,7 @@
 **Computer Management System — Wiki**
 
 - [Home](./home)
-- [Deliverable 1](./deliverable-1)
+- [Deliverable 1](./deliverable%E2%80%901)
 - [Deliverable 2](./deliverable-2)
 - [Style guide — Front-end](./style-guide-frontend)
 - [Vue rules](./rules-vue)
