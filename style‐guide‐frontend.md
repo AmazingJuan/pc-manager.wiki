@@ -54,28 +54,3 @@ npm run type-check
 Uses **vue-tsc** against the project references in `tsconfig`.
 
 ---
-
-## Manual conventions
-
-### File and component names
-
-Vue SFCs use **PascalCase** file names where the codebase already does (for example `ComponentsReportView.vue`). Route paths stay **kebab-case** in URLs.
-
-### Imports and aliases
-
-Use path aliases such as `@components`, `@views`, `@services` as defined in Vite/TS config instead of long relative `../../../` chains.
-
-### TypeScript
-
-Avoid `any` unless there is a short, commented reason. Prefer explicit types on exported functions and service methods.
-
-### Styles
-
-Use **Tailwind** utility classes consistently; extract repeated patterns into small components rather than copying long `class` strings.
-
----
-
-## References
-
-- Repository **README** — prerequisites and scripts overview.
-- **`rules-vue.md`** in this wiki — project-specific rules beyond tooling.
